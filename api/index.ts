@@ -113,8 +113,8 @@ function handleDbError(err: any) {
     console.warn("Databasanslutningsfel upptäckt i API, nollställer klienten:", msg);
     if (cachedMongoClient) {
       try {
-        cachedMongoClient.close().catch(() => { });
-      } catch { }
+        cachedMongoClient.close().catch(() => {});
+      } catch {}
     }
     cachedMongoClient = null;
     clientConnectingPromise = null;
@@ -482,6 +482,7 @@ app.get("/api/trip-events", async (req, res) => {
       stopped: Boolean(e.st),
       isReglering: Boolean(e.reg),
       delay: e.delay,
+      ts: e.ts,
       actualArrival: formatTime(e.aa),
       actualDeparture: formatTime(e.ad),
       scheduledArrival: formatTime(e.sa != null ? (e.sa > 86400 ? e.sa % 86400 : (e.sa > 3600 ? e.sa : e.sa * 60)) : null),
